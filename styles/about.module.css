@@ -1,0 +1,166 @@
+.page { min-height: 100vh; position: relative; overflow: hidden; }
+
+.orbGreen {
+  position: absolute; top: 20%; right: -10%;
+  width: 50vw; height: 50vw; border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,82,56,0.13) 0%, transparent 70%);
+  filter: blur(50px); pointer-events: none;
+}
+.orbWine {
+  position: absolute; bottom: 10%; left: 0;
+  width: 40vw; height: 40vw; border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,26,42,0.1) 0%, transparent 70%);
+  filter: blur(45px); pointer-events: none;
+}
+
+.inner {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 8rem 3.5rem 5rem;
+}
+
+.label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--sage);
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.label::before {
+  content: ''; display: inline-block;
+  width: 28px; height: 1px;
+  background: var(--green-lt); flex-shrink: 0;
+}
+
+.pageTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 700; line-height: 0.95;
+  color: var(--text); margin-bottom: 5rem;
+}
+.pageTitleAccent { color: var(--wine); font-style: italic; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: start;
+}
+
+/* Left col */
+.avatar {
+  width: 100%; aspect-ratio: 1;
+  border-radius: 18px; margin-bottom: 2rem;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  justify-content: center; flex-direction: column;
+  gap: 1rem;
+}
+.avatarDot {
+  position: absolute; top: 16px; right: 16px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--sage); box-shadow: 0 0 12px var(--sage);
+}
+
+.infoRow {
+  display: flex; justify-content: space-between;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+}
+.infoLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.63rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.infoValue {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem; color: var(--text);
+}
+
+/* Right col */
+.bio {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem; font-weight: 300;
+  line-height: 2.05; color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.subLabel {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--sage);
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+.subLabel::before {
+  content: ''; display: inline-block;
+  width: 20px; height: 1px;
+  background: var(--green-lt); flex-shrink: 0;
+}
+
+/* Skill bars */
+.skillsBlock { margin-bottom: 3.5rem; }
+.skillRow { margin-bottom: 1.4rem; }
+.skillMeta {
+  display: flex; justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.skillName {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem; font-weight: 400; color: var(--text);
+}
+.skillPct {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem; color: var(--text-muted);
+}
+.skillTrack {
+  height: 3px; background: var(--border); border-radius: 2px; overflow: hidden;
+}
+.skillFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green) 0%, var(--wine) 100%);
+  border-radius: 2px;
+}
+
+/* Timeline */
+.timelineItem {
+  display: flex; gap: 1.5rem;
+  padding-bottom: 2.5rem; position: relative;
+}
+.timelineDotCol { flex-shrink: 0; padding-top: 5px; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.dotActive { background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+.dotDefault { background: var(--green); }
+.timelineLine {
+  width: 1px; height: calc(100% + 0.5rem);
+  background: var(--border); margin-left: 3.5px; margin-top: 4px;
+}
+.timelineYear {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.6rem; font-weight: 600;
+  color: var(--crimson); letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.timelineRole {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--text); margin: 0.25rem 0 0.2rem;
+}
+.timelineCompany {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem; color: var(--sage);
+  display: block; margin-bottom: 0.6rem;
+}
+.timelineDesc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem; font-weight: 300;
+  color: var(--text-muted); line-height: 1.85;
+}
+
+@media (max-width: 768px) {
+  .inner { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .grid { grid-template-columns: 1fr; gap: 3rem; }
+}

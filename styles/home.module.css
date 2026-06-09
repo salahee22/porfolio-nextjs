@@ -1,0 +1,423 @@
+/* ─── Page shell ─────────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Ambient orbs ───────────────────────────────────── */
+.orbsContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.orbGreen {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 65vw;
+  height: 65vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,82,56,0.2) 0%, transparent 70%);
+  filter: blur(45px);
+}
+.orbWine {
+  position: absolute;
+  bottom: 0;
+  right: -15%;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,26,42,0.14) 0%, transparent 70%);
+  filter: blur(45px);
+}
+
+/* ─── Hero section ───────────────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 3.5rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.heroInner {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.heroInner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Section label (plain text, no pill) ────────────── */
+.label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+.label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--green-lt);
+  flex-shrink: 0;
+}
+
+.heroTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.92;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2em;
+}
+.heroTitleOutline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--wine);
+  font-style: italic;
+}
+
+.heroSubtitle {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(0.82rem, 1.8vw, 1.05rem);
+  font-weight: 400;
+  color: var(--sage);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+.heroPara {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.95;
+  color: var(--text-muted);
+  max-width: 460px;
+  margin-bottom: 3rem;
+}
+
+/* ─── Buttons ────────────────────────────────────────── */
+.btnRow {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.78rem 1.75rem;
+  background: linear-gradient(135deg, var(--wine) 0%, var(--burgundy) 100%);
+  color: #f5eaec;
+  text-decoration: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(125,30,48,0.35), inset 0 1px 0 rgba(255,255,255,0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(125,30,48,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.78rem 1.75rem;
+  background: transparent;
+  color: var(--sage);
+  text-decoration: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+}
+.btnSecondary:hover {
+  border-color: var(--green-lt);
+  color: var(--text);
+  background: rgba(42,82,56,0.14);
+}
+
+/* ─── Marquee / Tech Stack section ──────────────────── */
+.marqueeSection {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 0;
+  background: rgba(12, 21, 16, 0.6);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+.marqueeFadeLeft {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 8vw;
+  z-index: 2;
+  background: linear-gradient(to right, rgba(8,13,10,0.95), transparent);
+  pointer-events: none;
+}
+.marqueeFadeRight {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 8vw;
+  z-index: 2;
+  background: linear-gradient(to left, rgba(8,13,10,0.95), transparent);
+  pointer-events: none;
+}
+.marqueeLabel {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 3rem;
+  margin-bottom: 1.5rem;
+}
+.marqueeLabel::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--green-lt);
+  flex-shrink: 0;
+}
+.marqueeTrackWrap { overflow: hidden; }
+
+.skillChip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: 2rem;
+  flex-shrink: 0;
+  padding: 0.45rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(21,32,24,0.5);
+}
+.skillIcon {
+  font-size: 1rem;
+  line-height: 1;
+}
+.skillName {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ─── Projects section ───────────────────────────────── */
+.projectsSection {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 3.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.sectionTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0.75rem;
+}
+.seeAll {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-decoration: none;
+  position: relative;
+}
+.seeAll::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--crimson);
+  transition: width 0.3s ease;
+}
+.seeAll:hover::after { width: 100%; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ─── Project card ───────────────────────────────────── */
+.card {
+  display: block;
+  border-radius: var(--radius-md);
+  padding: 2rem 2rem 1.75rem;
+  text-decoration: none;
+  cursor: pointer;
+  background: #f7f3ed;
+  border: 1px solid #e4ddd3;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  border-color: rgba(58,112,80,0.4);
+}
+.cardTitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.3rem;
+}
+.cardTech {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--crimson);
+  margin-bottom: 1rem;
+}
+.cardDesc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+.cardLink {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--green);
+  position: relative;
+  display: inline-block;
+}
+.cardLink::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--green);
+  transition: width 0.25s ease;
+}
+.card:hover .cardLink::after { width: 100%; }
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero, .projectsSection { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .marqueeLabel { padding: 0 1.5rem; }
+}
+.card {
+  position: relative;
+  border-radius: 20px;
+  padding: 1.5rem;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(34, 197, 94, 0.04) 70%,
+    rgba(139, 28, 60, 0.05) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 30%,
+    rgba(134, 239, 172, 0.25) 60%,
+    transparent 100%
+  );
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 60%;
+  height: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    transparent 60%
+  );
+  border-radius: 20px 0 0 0;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 16px 48px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(134, 239, 172, 0.15);
+}
+.cardTitle {
+  color: #ffffff;
+}
